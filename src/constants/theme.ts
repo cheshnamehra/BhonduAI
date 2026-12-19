@@ -6,6 +6,50 @@
 import '@/global.css';
 
 import { Platform } from 'react-native';
+import type { ImageSourcePropType } from 'react-native';
+
+export const colors = {
+  bgDeep: '#090114',
+  bgMid: '#1C0636',
+  bgCard: '#17082B',
+  bgCardBorder: '#3B1B68',
+  purpleGlow: '#9333EA',
+  purpleNeon: '#A855F7',
+  lavender: '#D8B4FE',
+  orangeNeon: '#FF7A00',
+  yellowAccent: '#FFD000',
+  white: '#FFF9FF',
+  muted: '#C4B3D4',
+} as const;
+
+export type PersonalityMode = 'funny' | 'chaotic' | 'playful';
+
+export const MASCOTS: Record<PersonalityMode, ImageSourcePropType> = {
+  funny: require('../../assets/mascots/panda-funny.png'),
+  chaotic: require('../../assets/mascots/panda-chaotic.png'),
+  playful: require('../../assets/mascots/panda-playful.png'),
+};
+
+export const PERSONALITY_META: Record<
+  PersonalityMode,
+  { label: string; description: string; accent: string }
+> = {
+  funny: {
+    label: 'The Funny',
+    description: 'Sarcastic & Savage',
+    accent: colors.yellowAccent,
+  },
+  chaotic: {
+    label: 'The Chaotic',
+    description: 'Reality Check Mode',
+    accent: colors.orangeNeon,
+  },
+  playful: {
+    label: 'The Playful',
+    description: 'Chill & Supportive',
+    accent: colors.lavender,
+  },
+};
 
 export const Colors = {
   light: {

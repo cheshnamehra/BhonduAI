@@ -1,18 +1,49 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from 'expo-router';
-import * as SplashScreen from 'expo-splash-screen';
-import { useColorScheme } from 'react-native';
+import { Stack } from 'expo-router';
+import { StatusBar } from 'expo-status-bar';
+import { AppErrorBoundary } from '@/components/app-error-boundary';
+import { AuthProvider, useAuth } from '@/providers/auth-provider';
+import { ChatProvider } from '@/providers/chat-provider';
 
-import { AnimatedSplashOverlay } from '@/components/animated-icon';
-import AppTabs from '@/components/app-tabs';
+import { colors } from '@/constants/theme';
 
-SplashScreen.preventAutoHideAsync();
+function RootStack() {
+  const { loading, user } = useAuth();
 
-export default function TabLayout() {
-  const colorScheme = useColorScheme();
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <AnimatedSplashOverlay />
-      <AppTabs />
-    </ThemeProvider>
+    <>
+      <StatusBar style="light" />
+      <Stack
+        screenOptions={{
+          headerShown: false,
+          contentStyle: { backgroundColor: colors.bgDeep },
+        }}>
+        <Stack.Protected guard={loading}>
+          <Stack.Screen name="loading" />
+        </Stack.Protected>
+        <Stack.Protected guard={!loading && !user} redirectTo="home">
+          <Stack.Screen name="auth" />
+        </Stack.Protected>
+        <Stack.Protected guard={!loading && Boolean(user)}>
+          <Stack.Screen name="index" />
+          <Stack.Screen name="onboarding" />
+          <Stack.Screen name="home" />
+          <Stack.Screen name="chat" />
+          <Stack.Screen name="history" />
+          <Stack.Screen name="profile" />
+        </Stack.Protected>
+      </Stack>
+    </>
+  );
+}
+
+export default function RootLayout() {
+  return (
+    <AuthProvider>
+      <ChatProvider>
+        <AppErrorBoundary>
+          <RootStack />
+        </AppErrorBoundary>
+      </ChatProvider>
+    </AuthProvider>
   );
 }

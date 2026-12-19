@@ -2,6 +2,9 @@
 
 # dependencies
 node_modules/
+.venv/
+__pycache__/
+*.py[cod]
 
 # Expo
 .expo/
@@ -31,7 +34,12 @@ yarn-error.*
 *.pem
 
 # local env files
+.env
+.env.*
+!.env.example
 .env*.local
+backend/*.db
+backend/*.db-*
 
 # typescript
 *.tsbuildinfo
@@ -41,3 +49,9 @@ example
 # generated native folders
 /ios
 /android
+
+# build artifacts
+*.apk
+*.aab
+/build/
+eas-build/
